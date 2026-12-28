@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌸💖 Study Blossom AI</title>
+  <title>🌸💖 Study with Resaa</title>
   <style>
     :root {
       --bg: #fff5f8;
@@ -36,7 +36,7 @@
       text-align: center;
       margin-bottom: 20px;
     }
-    h1 { margin: 6px 0; color: var(--pink); font-size: 1.7rem; }
+    h1 { margin: 6px 0; color: var(--pink); font-size: 1.75rem; }
     .badge {
       display: inline-block;
       background: var(--pink-soft);
@@ -106,57 +106,28 @@
 <body>
   <div class="app">
     <header>
-      <div class="badge">🌷💖 Belajar Santai • Materi & Kuis Interaktif 🍓✨</div>
-      <h1>🌸 Study Blossom AI</h1>
-      <p id="statusText">Memuat materi terbaru... 💫</p>
+      <div class="badge">🌷💖 Materi Singkat & Kuis Interaktif 🍓✨</div>
+      <h1>🌸💖 Study with Resaa</h1>
+      <p id="statusText">Memuat materi dari lessons.json... 💫</p>
     </header>
 
     <div class="nav-pills" id="topicList"></div>
-
     <div class="box" id="lessonBox"></div>
-
     <div class="box" id="quizBox"></div>
   </div>
 
   <script>
-    // Simulasi data materi (bisa diganti fetch('materi.json') di repo GitHub!)
-    const LIVE_LESSONS = [
-      {
-        id: "fotosintesis",
-        emoji: "🌸",
-        title: "Fotosintesis",
-        shortMaterial: "Tumbuhan hijau menggunakan cahaya matahari, air, dan karbon dioksida di kloroplas untuk membuat makanan (glukosa) dan melepas oksigen yang kita hirup. 🌿☀️💖",
-        quiz: {
-          question: "Apa gas yang dihasilkan tumbuhan saat fotosintesis dan penting untuk kita bernapas? 🌷",
-          options: ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen"],
-          answerIndex: 1,
-          explanation: "Tepat sekali! 💖 Tumbuhan menyerap karbon dioksida dan menghasilkan **oksigen**."
-        }
-      },
-      {
-        id: "pecahan",
-        emoji: "🍓",
-        title: "Pecahan Dasar",
-        shortMaterial: "Pecahan menunjukkan bagian dari keseluruhan. Contohnya 1/2 berarti 1 bagian dari 2 bagian yang sama besar. 🍰✨💕",
-        quiz: {
-          question: "Jika sebuah kue dipotong 4 sama rata lalu kamu makan 1 potong, berapa bagian yang kamu makan? 🧁",
-          options: ["1/2", "1/3", "1/4", "3/4"],
-          answerIndex: 2,
-          explanation: "Benar banget! 🌸 1 potong dari 4 bagian sama besar ditulis **1/4**."
-        }
-      }
-    ];
-
+    let lessons = [];
     let currentIdx = 0;
     let selectedOption = null;
 
     function renderTopics() {
       const wrap = document.getElementById("topicList");
       wrap.innerHTML = "";
-      LIVE_LESSONS.forEach((item, idx) => {
+      lessons.forEach((item, idx) => {
         const btn = document.createElement("button");
         btn.className = "btn-topic" + (idx === currentIdx ? " active" : "");
-        btn.textContent = `${item.emoji} ${item.title}`;
+        btn.textContent = `${item.emoji || "🌸"} ${item.title}`;
         btn.onclick = () => {
           currentIdx = idx;
           selectedOption = null;
@@ -202,27 +173,46 @@
       document.getElementById("checkBtn").onclick = () => {
         const fb = document.getElementById("feedbackArea");
         if (selectedOption === null) {
-          fb.innerHTML = `<div class="feedback err">Pilih salah satu jawaban dulu ya sayang! 💕</div>`;
+          fb.innerHTML = `<div class="feedback err">Pilih salah satu jawaban dulu ya! 💕</div>`;
           return;
         }
         if (selectedOption === q.answerIndex) {
-          fb.innerHTML = `<div class="feedback ok">🎉 <strong>Keren!</strong> ${q.explanation}</div>`;
+          fb.innerHTML = `<div class="feedback ok">🎉 <strong>Benar!</strong> ${q.explanation}</div>`;
         } else {
           const benar = q.options[q.answerIndex];
-          fb.innerHTML = `<div class="feedback err">🌷 <strong>Belum tepat ya~</strong> Jawaban yang benar adalah <strong>${benar}</strong>. Coba baca lagi materi singkat di atas lalu pilih ulang! 💖</div>`;
+          fb.innerHTML = `<div class="feedback err">🌷 <strong>Belum tepat ya~</strong> Jawaban yang benar adalah <strong>${benar}</strong>. Coba baca ulang materi singkat di atas lalu pilih lagi! 💖</div>`;
         }
       };
     }
 
     function renderAll() {
-      const lesson = LIVE_LESSONS[currentIdx];
-      document.getElementById("statusText").textContent = `Materi aktif: ${lesson.emoji} ${lesson.title} • Siap belajar! 🌸`;
+      if (!lessons.length) return;
+      const lesson = lessons[currentIdx];
+      document.getElementById("statusText").textContent =
+        `Study with Resaa • Topik: ${lesson.emoji || "🌸"} ${lesson.title} ✨`;
       renderTopics();
       renderLesson(lesson);
       renderQuiz(lesson);
     }
 
-    renderAll();
+    async function loadLessons() {
+      try {
+        const res = await fetch("./lessons.json?v=" + Date.now());
+        if (!res.ok) throw new Error("Gagal memuat lessons.json");
+        const data = await res.json();
+        lessons = Array.isArray(data) ? data : (data.lessons || []);
+        if (data.siteTitle) {
+          document.title = data.siteTitle;
+          document.querySelector("h1").textContent = data.siteTitle;
+        }
+        renderAll();
+      } catch (err) {
+        document.getElementById("statusText").textContent =
+          "Belum bisa memuat lessons.json — pastikan file lessons.json ada di folder yang sama ya 🌸";
+      }
+    }
+
+    loadLessons();
   </script>
 </body>
 </html>
