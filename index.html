@@ -1,440 +1,228 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asisten Belajar Ceria 🌸💖</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸💖 Study Blossom AI</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    :root {
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --pink: #ff6b9d;
+      --pink-soft: #ffe3ec;
+      --lavender: #f3e8ff;
+      --text: #3d2c35;
+      --ok: #2e8b57;
+      --err: #d6336c;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
     body {
       margin: 0;
-      padding: 20px;
-      background: linear-gradient(155deg, #fff0f6 0%, #ffe3ec 100%);
-      color: #4a2538;
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg), var(--lavender));
+      color: var(--text);
+      padding: 24px 14px;
     }
-    .app-card {
-      width: 100%;
-      max-width: 680px;
-      background: #ffffff;
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--pink-soft);
       border-radius: 28px;
-      border: 3px solid #f8bbd0;
-      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.16);
-      overflow: hidden;
-      align-self: flex-start;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(255, 107, 157, 0.15);
     }
-    .header {
-      background: linear-gradient(135deg, #f472b6, #ec4899);
-      color: #ffffff;
+    header {
       text-align: center;
-      padding: 20px;
+      margin-bottom: 20px;
     }
-    .top-emojis { font-size: 16px; letter-spacing: 6px; margin-bottom: 6px; }
-    .avatar-ring {
+    h1 { margin: 6px 0; color: var(--pink); font-size: 1.7rem; }
+    .badge {
       display: inline-block;
-      font-size: 40px;
-      background: rgba(255, 255, 255, 0.25);
-      padding: 8px 18px;
+      background: var(--pink-soft);
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      font-size: 0.85rem;
     }
-    .header h1 { margin: 4px 0; font-size: 22px; }
-    .header p { margin: 0; font-size: 13.5px; opacity: 0.96; }
-
-    .tabs {
+    .nav-pills {
       display: flex;
       gap: 8px;
-      padding: 8px;
-      background: #fce7f3;
-      border-bottom: 2px solid #f9a8d4;
-    }
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #9d174d;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px;
-      border-radius: 16px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #ffffff;
-      color: #db2777;
-      box-shadow: 0 3px 8px rgba(219, 39, 119, 0.12);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .topic-chips {
-      display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      padding: 10px 18px;
-      background: #fff5f8;
-      border-bottom: 1px solid #fbcfe8;
-      font-size: 12px;
-    }
-    .chip {
-      background: #ffffff;
-      border: 1.5px solid #f472b6;
-      color: #be185d;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip:hover { background: #ec4899; color: #ffffff; }
-
-    .chat-area {
-      padding: 18px;
-      height: 320px;
-      overflow-y: auto;
-      background: #fff9fb;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .bubble {
-      max-width: 88%;
-      padding: 12px 16px;
-      border-radius: 20px;
-      font-size: 14px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-    }
-    .bot-bubble {
-      align-self: flex-start;
-      background: #fce7f3;
-      border: 1.5px solid #f9a8d4;
-      border-bottom-left-radius: 6px;
-    }
-    .user-bubble {
-      align-self: flex-end;
-      background: #fef3c7;
-      border: 1.5px solid #fde68a;
-      border-bottom-right-radius: 6px;
-    }
-    .source-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #be185d;
-      background: #ffffff;
-      border: 1px solid #f9a8d4;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .motivation-box {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #f472b6;
-      font-size: 13px;
-      color: #9d174d;
-      font-weight: 600;
-    }
-    .input-box {
-      padding: 14px 18px 18px;
-      background: #fdf2f8;
-      border-top: 2px solid #fbcfe8;
-    }
-    .topic-input {
-      width: 100%;
-      padding: 12px 15px;
-      border: 2px solid #f472b6;
-      border-radius: 16px;
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 10px;
-      background: #ffffff;
-    }
-    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .act-btn {
-      flex: 1;
-      border: none;
-      border-radius: 15px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-materi { background: #ec4899; }
-    .btn-quiz { background: #db2777; }
-    .btn-flash { background: #f43f5e; }
-    .act-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
-
-    /* Kalkulator Pink */
-    .calc-section {
-      padding: 22px 18px 26px;
-      background: #fff5f8;
-      display: flex;
       justify-content: center;
+      margin-bottom: 18px;
     }
-    .calc-box {
-      width: 100%;
-      max-width: 330px;
-      background: #ffffff;
-      border: 3px solid #f9a8d4;
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.12);
-    }
-    .calc-screen {
-      background: #fdf2f8;
-      border: 2px solid #fbcfe8;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: right;
-      font-size: 25px;
-      font-weight: 700;
-      color: #9d174d;
-      margin-bottom: 12px;
-      min-height: 58px;
-      overflow-x: auto;
-    }
-    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-    .key {
-      border: none;
-      border-radius: 15px;
-      padding: 13px 6px;
-      font-size: 16px;
-      font-weight: 700;
+    button {
       cursor: pointer;
-      background: #fff0f6;
-      color: #831843;
-      box-shadow: 0 3px 0 #f9a8d4;
+      border: none;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.2s ease;
     }
-    .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #f9a8d4; }
-    .key-op { background: #fbcfe8; color: #9d174d; }
-    .key-eq {
-      grid-column: span 2;
-      background: linear-gradient(135deg, #f472b6, #ec4899);
-      color: #ffffff;
-      box-shadow: 0 3px 0 #be185d;
+    button:hover { transform: translateY(-1px); }
+    .btn-topic {
+      background: var(--lavender);
+      color: var(--text);
     }
+    .btn-topic.active {
+      background: var(--pink);
+      color: #fff;
+    }
+    .box {
+      background: #fff9fb;
+      border: 1.5px dashed #ffb3cb;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid #ffd1e0;
+      margin: 8px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: var(--text);
+    }
+    .option:hover { background: var(--pink-soft); }
+    .btn-primary {
+      background: var(--pink);
+      color: #fff;
+      margin-top: 8px;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .feedback.ok { background: #e6f7ed; color: var(--ok); border: 1px solid #9fd8b6; }
+    .feedback.err { background: #ffe6ee; color: var(--err); border: 1px solid #f7a8c2; }
   </style>
 </head>
 <body>
+  <div class="app">
+    <header>
+      <div class="badge">🌷💖 Belajar Santai • Materi & Kuis Interaktif 🍓✨</div>
+      <h1>🌸 Study Blossom AI</h1>
+      <p id="statusText">Memuat materi terbaru... 💫</p>
+    </header>
 
-<div class="app-card">
-  <div class="header">
-    <div class="top-emojis">💖 🌸 ✨ 🌷 💕 🌼</div>
-    <div class="avatar-ring">🎀🌸💖</div>
-    <h1>Asisten Belajar Live</h1>
-    <p>Materi live dari web, quiz, flashcard &amp; kalkulator pink ✨</p>
+    <div class="nav-pills" id="topicList"></div>
+
+    <div class="box" id="lessonBox"></div>
+
+    <div class="box" id="quizBox"></div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="btnTabStudy" onclick="openTab('study')">🌸 Belajar Live</button>
-    <button class="tab-btn" id="btnTabCalc" onclick="openTab('calc')">💖 Kalkulator</button>
-  </div>
-
-  <div class="panel active" id="panelStudy">
-    <div class="topic-chips">
-      <span><b>🌷 Coba topik:</b></span>
-      <span class="chip" onclick="pickTopic('Fotosintesis')">Fotosintesis</span>
-      <span class="chip" onclick="pickTopic('Listrik dinamis')">Listrik dinamis</span>
-      <span class="chip" onclick="pickTopic('Globalisasi')">Globalisasi</span>
-      <span class="chip" onclick="pickTopic('Tata Surya')">Tata Surya</span>
-    </div>
-
-    <div class="chat-area" id="chatArea">
-      <div class="bubble bot-bubble">
-        Halo! 🌸💖 Ketik topik pelajaran apa saja di bawah, lalu pilih <b>Materi</b>, <b>Quiz</b>, atau <b>Flashcard</b>. Aplikasi ini akan langsung mengambil ringkasan terbaru secara live! 🌷✨
-      </div>
-    </div>
-
-    <div class="input-box">
-      <input type="text" class="topic-input" id="topicInput" placeholder="🌷 Ketik topik pelajaran (misal: Pancasila, Genetika)..." />
-      <div class="action-row">
-        <button class="act-btn btn-materi" onclick="fetchLive('materi')">🌸 Materi Live</button>
-        <button class="act-btn btn-quiz" onclick="fetchLive('quiz')">💖 Quiz</button>
-        <button class="act-btn btn-flash" onclick="fetchLive('flashcard')">✨ Flashcard</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="panelCalc">
-    <div class="calc-section">
-      <div class="calc-box">
-        <div class="calc-screen" id="calcScreen">0</div>
-        <div class="calc-keys">
-          <button class="key key-op" onclick="clearCalc()">C</button>
-          <button class="key key-op" onclick="delCalc()">⌫</button>
-          <button class="key key-op" onclick="addCalc('%')">%</button>
-          <button class="key key-op" onclick="addCalc('/')">÷</button>
-
-          <button class="key" onclick="addCalc('7')">7</button>
-          <button class="key" onclick="addCalc('8')">8</button>
-          <button class="key" onclick="addCalc('9')">9</button>
-          <button class="key key-op" onclick="addCalc('*')">×</button>
-
-          <button class="key" onclick="addCalc('4')">4</button>
-          <button class="key" onclick="addCalc('5')">5</button>
-          <button class="key" onclick="addCalc('6')">6</button>
-          <button class="key key-op" onclick="addCalc('-')">−</button>
-
-          <button class="key" onclick="addCalc('1')">1</button>
-          <button class="key" onclick="addCalc('2')">2</button>
-          <button class="key" onclick="addCalc('3')">3</button>
-          <button class="key key-op" onclick="addCalc('+')">+</button>
-
-          <button class="key" onclick="addCalc('0')">0</button>
-          <button class="key" onclick="addCalc('.')">.</button>
-          <button class="key key-eq" onclick="solveCalc()">= 💖</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const motivations = [
-    "Pelan-pelan saja, yang penting konsepnya masuk! 🌸💖",
-    "Salah itu wajar saat belajar—setiap latihan bikin kamu makin paham! ✨🌷",
-    "Satu langkah kecil hari ini membantu pemahamanmu besok! 💕🌼"
-  ];
-
-  function openTab(tabName) {
-    document.getElementById('btnTabStudy').classList.toggle('active', tabName === 'study');
-    document.getElementById('btnTabCalc').classList.toggle('active', tabName === 'calc');
-    document.getElementById('panelStudy').classList.toggle('active', tabName === 'study');
-    document.getElementById('panelCalc').classList.toggle('active', tabName === 'calc');
-  }
-
-  function pickTopic(name) {
-    const input = document.getElementById('topicInput');
-    input.value = name;
-    input.focus();
-  }
-
-  function addBubble(text, sender, motivation = '', sourceLabel = '') {
-    const area = document.getElementById('chatArea');
-    const div = document.createElement('div');
-    div.className = 'bubble ' + (sender === 'user' ? 'user-bubble' : 'bot-bubble');
-
-    let html = '';
-    if (sender !== 'user' && sourceLabel) {
-      html += `<span class="source-tag">${sourceLabel}</span>\n`;
-    }
-    html += text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-    div.innerHTML = html;
-
-    if (motivation) {
-      const m = document.createElement('div');
-      m.className = 'motivation-box';
-      m.innerText = motivation;
-      div.appendChild(m);
-    }
-    area.appendChild(div);
-    area.scrollTop = area.scrollHeight;
-  }
-
-  function setLoading(isLoading) {
-    document.querySelectorAll('.act-btn').forEach(btn => btn.disabled = isLoading);
-  }
-
-  async function fetchLive(mode) {
-    const input = document.getElementById('topicInput');
-    const topic = input.value.trim();
-    if (!topic) {
-      addBubble("Tulis dulu topik pelajarannya ya 🌸", 'bot');
-      return;
-    }
-
-    addBubble(`${mode.toUpperCase()}: ${topic}`, 'user');
-    setLoading(true);
-
-    const area = document.getElementById('chatArea');
-    const loader = document.createElement('div');
-    loader.className = 'bubble bot-bubble';
-    loader.id = 'loaderBubble';
-    loader.innerText = 'Sedang mengambil materi live... 🌸⏳';
-    area.appendChild(loader);
-    area.scrollTop = area.scrollHeight;
-
-    const mot = motivations[Math.floor(Math.random() * motivations.length)];
-
-    try {
-      // Cari judul artikel yang paling cocok di Wikipedia Bahasa Indonesia (Live API)
-      const searchRes = await fetch(`https://id.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&format=json&origin=*`);
-      const searchData = await searchRes.json();
-
-      let title = topic;
-      if (searchData.query && searchData.query.search.length > 0) {
-        title = searchData.query.search[0].title;
-      }
-
-      const sumRes = await fetch(`https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
-      const sumData = await sumRes.json();
-
-      const el = document.getElementById('loaderBubble');
-      if (el) el.remove();
-
-      if (!sumData.extract) {
-        addBubble(`Maaf, ringkasan untuk **${topic}** belum ditemukan. Coba gunakan kata kunci yang lebih singkat ya! 🌸`, 'bot', mot, 'Info Pencarian');
-      } else {
-        const cleanSummary = sumData.extract;
-        if (mode === 'materi') {
-          addBubble(`🌸 **${sumData.title}**\n\n${cleanSummary}`, 'bot', mot, 'Live • Wikipedia ID 🌐');
-        } else if (mode === 'quiz') {
-          const shortDef = cleanSummary.split('.')[0];
-          addBubble(
-            `💖 **Quiz Singkat: ${sumData.title}**\n\n` +
-            `1. Manakah pernyataan yang sesuai dengan **${sumData.title}**?\n` +
-            `   A. ${shortDef}.\n` +
-            `   B. Tidak berkaitan dengan topik ini sama sekali.\n\n` +
-            `**Kunci Jawaban**: 1. A`,
-            'bot', mot, 'Quiz Live • Wikipedia ID 🌐'
-          );
-        } else {
-          const firstSentence = cleanSummary.split('.')[0];
-          addBubble(
-            `✨ **Flashcard: ${sumData.title}**\n\n` +
-            `• **Pertanyaan**: Apa yang dimaksud dengan **${sumData.title}**?\n` +
-            `• **Jawaban**: ${firstSentence}.`,
-            'bot', mot, 'Flashcard Live • Wikipedia ID 🌐'
-          );
+  <script>
+    // Simulasi data materi (bisa diganti fetch('materi.json') di repo GitHub!)
+    const LIVE_LESSONS = [
+      {
+        id: "fotosintesis",
+        emoji: "🌸",
+        title: "Fotosintesis",
+        shortMaterial: "Tumbuhan hijau menggunakan cahaya matahari, air, dan karbon dioksida di kloroplas untuk membuat makanan (glukosa) dan melepas oksigen yang kita hirup. 🌿☀️💖",
+        quiz: {
+          question: "Apa gas yang dihasilkan tumbuhan saat fotosintesis dan penting untuk kita bernapas? 🌷",
+          options: ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen"],
+          answerIndex: 1,
+          explanation: "Tepat sekali! 💖 Tumbuhan menyerap karbon dioksida dan menghasilkan **oksigen**."
+        }
+      },
+      {
+        id: "pecahan",
+        emoji: "🍓",
+        title: "Pecahan Dasar",
+        shortMaterial: "Pecahan menunjukkan bagian dari keseluruhan. Contohnya 1/2 berarti 1 bagian dari 2 bagian yang sama besar. 🍰✨💕",
+        quiz: {
+          question: "Jika sebuah kue dipotong 4 sama rata lalu kamu makan 1 potong, berapa bagian yang kamu makan? 🧁",
+          options: ["1/2", "1/3", "1/4", "3/4"],
+          answerIndex: 2,
+          explanation: "Benar banget! 🌸 1 potong dari 4 bagian sama besar ditulis **1/4**."
         }
       }
-    } catch (err) {
-      const el = document.getElementById('loaderBubble');
-      if (el) el.remove();
-      addBubble(`Koneksi gagal mengambil data live (${err.message}). Pastikan internet aktif ya! 🌸`, 'bot', mot, 'Error Jaringan');
+    ];
+
+    let currentIdx = 0;
+    let selectedOption = null;
+
+    function renderTopics() {
+      const wrap = document.getElementById("topicList");
+      wrap.innerHTML = "";
+      LIVE_LESSONS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-topic" + (idx === currentIdx ? " active" : "");
+        btn.textContent = `${item.emoji} ${item.title}`;
+        btn.onclick = () => {
+          currentIdx = idx;
+          selectedOption = null;
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
     }
 
-    setLoading(false);
-    input.value = '';
-  }
+    function renderLesson(lesson) {
+      document.getElementById("lessonBox").innerHTML = `
+        <h3>🌷 Materi Singkat: ${lesson.title}</h3>
+        <p style="line-height:1.6; margin:0;">${lesson.shortMaterial}</p>
+      `;
+    }
 
-  // Kalkulator
-  let expr = '';
-  function showCalc() {
-    const el = document.getElementById('calcScreen');
-    el.textContent = expr === '' ? '0' : expr.replace(/\*/g, '×').replace(/\//g, '÷');
-  }
-  function addCalc(ch) { if (expr === 'Error') expr = ''; expr += ch; showCalc(); }
-  function clearCalc() { expr = ''; showCalc(); }
-  function delCalc() { expr = expr === 'Error' ? '' : expr.slice(0, -1); showCalc(); }
-  function solveCalc() {
-    if (!expr) return;
-    try {
-      const clean = expr.replace(/%/g, '/100');
-      if (!/^[0-9+\-*/.() ]+$/.test(clean)) expr = 'Error';
-      else {
-        const val = Function('"use strict"; return (' + clean + ')')();
-        expr = Number.isFinite(val) ? String(Number(val.toPrecision(12))) : 'Error';
-      }
-    } catch (e) { expr = 'Error'; }
-    showCalc();
-  }
-</script>
+    function renderQuiz(lesson) {
+      const q = lesson.quiz;
+      const quizBox = document.getElementById("quizBox");
+      quizBox.innerHTML = `
+        <h3>💖 Kuis Mini</h3>
+        <p><strong>${q.question}</strong></p>
+        <div id="optionsWrap"></div>
+        <button class="btn-primary" id="checkBtn">✨ Cek Jawaban</button>
+        <div id="feedbackArea"></div>
+      `;
 
+      const optWrap = document.getElementById("optionsWrap");
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "option";
+        b.textContent = `${["🌸", "🌷", "🌻", "🌼"][i] || "💖"} ${opt}`;
+        b.onclick = () => {
+          selectedOption = i;
+          [...optWrap.children].forEach((el, j) => {
+            el.style.borderColor = j === i ? "#ff6b9d" : "#ffd1e0";
+            el.style.background = j === i ? "#ffe3ec" : "#fff";
+          });
+        };
+        optWrap.appendChild(b);
+      });
+
+      document.getElementById("checkBtn").onclick = () => {
+        const fb = document.getElementById("feedbackArea");
+        if (selectedOption === null) {
+          fb.innerHTML = `<div class="feedback err">Pilih salah satu jawaban dulu ya sayang! 💕</div>`;
+          return;
+        }
+        if (selectedOption === q.answerIndex) {
+          fb.innerHTML = `<div class="feedback ok">🎉 <strong>Keren!</strong> ${q.explanation}</div>`;
+        } else {
+          const benar = q.options[q.answerIndex];
+          fb.innerHTML = `<div class="feedback err">🌷 <strong>Belum tepat ya~</strong> Jawaban yang benar adalah <strong>${benar}</strong>. Coba baca lagi materi singkat di atas lalu pilih ulang! 💖</div>`;
+        }
+      };
+    }
+
+    function renderAll() {
+      const lesson = LIVE_LESSONS[currentIdx];
+      document.getElementById("statusText").textContent = `Materi aktif: ${lesson.emoji} ${lesson.title} • Siap belajar! 🌸`;
+      renderTopics();
+      renderLesson(lesson);
+      renderQuiz(lesson);
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
