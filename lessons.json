@@ -1,36 +1,77 @@
 {
-  "meta": {
-    "version": "1.0",
-    "lastUpdated": "2026-12-28",
-    "mode": "adaptive-ready"
+  "siteTitle": "🌸💖 Study with Resaa",
+  "adaptiveRules": {
+    "startLevel": "easy",
+    "streakToLevelUp": 2,
+    "retryOnWrong": true
   },
-  "lessons": [
+  "topics": [
     {
-      "id": "fotosintesis-dasar",
+      "id": "fotosintesis",
       "emoji": "🌸",
       "title": "Fotosintesis",
-      "level": "dasar",
-      "tags": ["biologi", "tumbuhan"],
-      "shortMaterial": "Tumbuhan hijau menggunakan cahaya matahari, air, dan karbon dioksida untuk membuat glukosa serta melepas oksigen.",
-      "quiz": {
-        "question": "Gas apa yang dilepaskan tumbuhan saat fotosintesis?",
-        "options": ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen"],
-        "answerIndex": 1,
-        "explanation": "Tumbuhan menyerap karbon dioksida dan menghasilkan oksigen."
+      "levels": {
+        "easy": {
+          "shortMaterial": "Tumbuhan hijau memakai cahaya matahari, air, dan karbon dioksida untuk membuat makanan dan melepas oksigen. 🌿☀️💖",
+          "quiz": {
+            "question": "Gas apa yang dihasilkan tumbuhan saat fotosintesis? 🌷",
+            "options": ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen"],
+            "answerIndex": 1,
+            "explanation": "Tepat sekali! 💖 Tumbuhan menghasilkan oksigen yang kita hirup."
+          }
+        },
+        "medium": {
+          "shortMaterial": "Proses fotosintesis terjadi di kloroplas daun dengan bantuan klorofil (zat hijau daun) untuk mengubah air dan CO2 menjadi glukosa dan O2. 🍃✨💕",
+          "quiz": {
+            "question": "Di bagian mana zat hijau daun (klorofil) berperan menangkap cahaya matahari? 🌸",
+            "options": ["Akar", "Kloroplas", "Batang", "Bunga"],
+            "answerIndex": 1,
+            "explanation": "Keren! 💕 Kloroplas pada sel tumbuhan menyimpan klorofil untuk menangkap energi cahaya."
+          }
+        },
+        "hard": {
+          "shortMaterial": "Secara ringkas, reaksi fotosintesis dapat ditulis: 6 CO2 + 6 H2O + cahaya -> C6H12O6 (glukosa) + 6 O2. Glukosa dipakai untuk energi dan pertumbuhan tanaman. 🌷🔬💖",
+          "quiz": {
+            "question": "Apa produk gula utama yang terbentuk dari hasil fotosintesis? ✨",
+            "options": ["Glukosa", "Ammonia", "Etanol", "Metana"],
+            "answerIndex": 0,
+            "explanation": "Hebat banget! 💖 Glukosa adalah gula sederhana sumber energi tumbuhan."
+          }
+        }
       }
     },
     {
-      "id": "pecahan-sederhana",
-      "emoji": "🌷",
-      "title": "Pecahan Sederhana",
-      "level": "dasar",
-      "tags": ["matematika", "angka"],
-      "shortMaterial": "Pecahan menyatakan bagian dari keseluruhan. Misalnya 1/4 berarti satu bagian dari empat bagian yang sama besar.",
-      "quiz": {
-        "question": "Jika satu kue dibagi empat bagian sama rata lalu diambil satu bagian, pecahannya adalah...",
-        "options": ["1/2", "1/3", "1/4", "3/4"],
-        "answerIndex": 2,
-        "explanation": "Satu bagian dari empat bagian yang sama ditulis sebagai 1/4."
+      "id": "pecahan",
+      "emoji": "🍓",
+      "title": "Pecahan Dasar",
+      "levels": {
+        "easy": {
+          "shortMaterial": "Pecahan menunjukkan bagian dari keseluruhan. Misalnya 1/2 berarti 1 bagian dari 2 bagian yang sama besar. 🍰✨💕",
+          "quiz": {
+            "question": "Satu potong kue dari empat potong yang sama besar ditulis sebagai... 🧁",
+            "options": ["1/2", "1/3", "1/4", "3/4"],
+            "answerIndex": 2,
+            "explanation": "Benar! 🌸 Satu dari empat bagian sama besar ditulis 1/4."
+          }
+        },
+        "medium": {
+          "shortMaterial": "Pada pecahan a/b, angka di atas (pembilang) menunjukkan bagian yang diambil, sedangkan angka di bawah (penyebut) menunjukkan total bagian sama besar. 🍓💖",
+          "quiz": {
+            "question": "Pada pecahan 3/5, angka 5 disebut apa? 🌷",
+            "options": ["Pembilang", "Penyebut", "Selisih", "Kelipatan"],
+            "answerIndex": 1,
+            "explanation": "Tepat sekali! 💕 Angka di bawah (5) adalah penyebut."
+          }
+        },
+        "hard": {
+          "shortMaterial": "Pecahan senilai memiliki nilai yang sama meski pembilang dan penyebutnya berbeda, contohnya 1/2 senilai dengan 2/4 dan 3/6. ✨🍰💖",
+          "quiz": {
+            "question": "Pecahan mana yang senilai dengan 1/2? 🌸",
+            "options": ["1/4", "2/4", "2/3", "3/5"],
+            "answerIndex": 1,
+            "explanation": "Mantap! 💖 2/4 jika disederhanakan sama dengan 1/2."
+          }
+        }
       }
     }
   ]
